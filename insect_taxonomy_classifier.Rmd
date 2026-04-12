@@ -1,0 +1,115 @@
+---
+title: "insect taxonomy classifier"
+author: "Patrick Nichols"
+date: "2026-04-07"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = F)
+#install.packages(c("insect", "ape", "seqinr", "devtools"))
+
+# Or get the latest development version from GitHub
+#devtools::install_github("shaunpwilkinson/insect", build_vignettes = TRUE)
+
+# Load the package
+library(insect)
+library(ape)
+library(parallel)
+library(stringr)
+library(dplyr)
+
+# Define your primer sequences (5' to 3')
+marker_name = "teleo2"
+forward_primer <- "AAACTCGTGCCAGCCACC"
+reverse_primer <- "GGGTATCTAATCCCAGTTTG"
+```
+
+
+```{r}
+# Read the MIDORI UNIQ FASTA file (see README for download link)
+midori_seqs <- readFASTA("MIDORI2_UNIQ_NUC_GB269_srRNA_DADA2.fasta")
+cat("Loaded", length(midori_seqs), "reference sequences\n")
+```
+
+# Curate sequences
+
+```{r}
+# Perform in silico PCR to trim sequences
+# Sequences that don't contain both primers will be removed
+up <- char2dna(forward_primer)
+down <- char2dna(reverse_primer)
+
+# Run virtualPCR with correct argument names
+trimmed_seqs <- virtualPCR(
+  x = midori_seqs,           
+  up = up,                   # Forward primer as DNAbin
+  down = down,               # Reverse primer as DNAbin
+  rcdown = TRUE,             # Reverse complement the reverse primer
+  trimprimers = TRUE,       # Remove primer sequences from output
+  minamplen = 140,            # Minimum amplicon length
+  maxamplen = 200,           # Maximum amplicon length
+  maxNs = 0.02,              # Maximum proportion of Ns allowed
+  partialbind = TRUE,        # Allow partial primer binding
+  cores = detectCores() - 1, # Use all but one core
+  quiet = FALSE              # Show progress
+)
+saveRDS(trimmed_seqs, file = paste0("trimmed_", marker_name, ".rds"))
+cat("Retained", length(trimmed_seqs), "sequences after primer trimming\n")
+```
+
+# Train classifier
+
+```{r}
+trimmed_seqs <- readRDS(paste0("trimmed_", marker_name, ".rds"))
+
+# Train the classifier
+# IMPORTANT: This will take a long time (hours to days) depending on your dataset size
+set.seed(123)  # For reproducibility
+classifier <- learn(
+  x = trimmed_seqs,
+  db = NULL,                    # Taxonomy from headers
+  refine = "Viterbi",
+  recursive = TRUE,
+  cores = detectCores() - 1,
+  quiet = FALSE,
+  verbose = FALSE
+)
+
+# Save the trained classifier for future use
+saveRDS(classifier, file = paste0("classifier_", marker_name, ".rds"))
+cat("Classifier training complete!\n")
+```
+
+# Classify taxonomy
+
+```{r}
+classifier=readRDS(paste0("classifier_", marker_name, ".rds"))
+
+seqs <- readFASTA(file.choose())
+
+results <- classify(
+  x = seqs,  
+  tree = classifier,
+  ping = 0.97,         
+  threshold = 0.8,
+  metadata = TRUE,
+  cores = detectCores()-1
+)
+
+## remove tax_id strings
+results_cleaned <- results %>%
+  mutate(across(where(is.character), ~ str_remove(., "_.*")))
+
+rank_names <- c("Phylum_insect", "Class_insect", "Order_insect", "Family_insect", "Genus_insect", "Species_insect")
+names(results_cleaned)[6:11] <- rank_names
+results_cleaned$rank[results_cleaned$rank == "rank0"] <- "NoMatch"
+results_cleaned$rank[results_cleaned$rank == "rank1"] <- "Phylum"
+results_cleaned$rank[results_cleaned$rank == "rank2"] <- "Class"
+results_cleaned$rank[results_cleaned$rank == "rank3"] <- "Order"
+results_cleaned$rank[results_cleaned$rank == "rank4"] <- "Family"
+results_cleaned$rank[results_cleaned$rank == "rank5"] <- "Genus"
+results_cleaned$rank[results_cleaned$rank == "rank6"] <- "Species"
+
+write.csv(results_cleaned, paste0("insect_taxonomy_", marker_name, ".csv"), row.names = FALSE)
+```
