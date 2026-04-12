@@ -40,7 +40,8 @@ On the download page, you'll find multiple file options. For this pipeline, choo
 - **NUC** = Nucleotide sequences (what we need for DNA barcoding)
 - *PROT* = Protein sequences (not used here)
 
-**3. Marker gene: `srRNA` or `lrRNA`**
+**3. Marker gene:**
+- **`CO1`** = mitochondrial cytochrome c-oxidase I - common for most taxa
 - **`srRNA`** = mitochondrial 12S ribosomal RNA (small subunit) - common for vertebrates
 - **`lrRNA`** = mitochondrial 16S ribosomal RNA (large subunit) - common for invertebrates
 
