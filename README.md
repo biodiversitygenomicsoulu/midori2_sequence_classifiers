@@ -12,12 +12,12 @@ This repository provides an R script that:
 
 ### Available Pre-trained Classifiers
 
-| Marker | Target | Primer Sequences (5'→3') | Amplicon | Reference Database | Download Link |
+| Marker | PrimerNames | Primer Sequences (5'→3') | Amplicon | Reference Database | Download Link |
 |--------|--------|-------------------------|----------|-------------------|---------------|
-| **teleo2** | Vertebrates (12S) | F: `AAACTCGTGCCAGCCACC`<br>R: `GGGTATCTAATCCCAGTTTG` | ~140-200 bp | MIDORI (srRNA, UNIQ) | [Download](link-to-teleo2-classifier.rds) |
-| **mibird** | Birds (12S) | F: `ACAAACTACGAGCCGCC`<br>R: `GACTTGTCTGGCCAAAG` | ~100-150 bp | MIDORI (srRNA, UNIQ) | [Download](link-to-mibird-classifier.rds) |
+| **12S (Vertebrates)** | Teleo2 (Duarte et al. 2018) | F: `AAACTCGTGCCAGCCACC`<br>R: `GGGTATCTAATCCCAGTTTG` | ~170 bp | MIDORI (srRNA, UNIQ) | [Download](link-to-teleo2-classifier.rds) |
+| **Birds (12S)** | MiBird-U (Ushio et al. 2018) | F: `ACACTCTTTCCCTACACGACGCTCTTCCGATCT`<br>R: `GTGACTGGAGTTCAGACGTGTGCTCTTCCGATCT` | ~170 bp | MIDORI (srRNA, UNIQ) | [Download](link-to-mibird-classifier.rds) |
 | **fish12S** | Fish (12S) | F: `GTCGGTAAAACTCGTGCCAGC`<br>R: `CATAGTGGGGTATCTAATCCCAGTTTG` | ~170-210 bp | MIDORI (srRNA, UNIQ) | [Download](https://www.dropbox.com/s/fv3dpvws6zjvtib/classifier.rds?dl=1) |
-| **COI** | Metazoa (COI) | F: `GGTCAACAAATCATAAAGATATTGG`<br>R: `TAAACTTCAGGGTGACCAAAAAATCA` | ~300-350 bp | MIDORI (COI, UNIQ) | [Download](https://www.dropbox.com/s/dvnrhnfmo727774/classifier.rds?dl=1) |
+| **COI (Marine Metazoans)** | mlCOIintF/jgHCO2198 (Leray et al. 2013) | F: `GGWACWGGWTGAACWGTWTAYCCYCC`<br>R: `TANACYTCNGGRTGNCCRAARAAYCA` | ~313 bp | MIDORI (COI, UNIQ) | [Download](https://www.dropbox.com/s/dvnrhnfmo727774/classifier.rds?dl=1) |
 | **16S_mammals** | Mammals (16S) | F: `CGGTTGGGGTGACCTCGG`<br>R: `GCTGTTATCCCTAGGGTAACT` | ~140-200 bp | MIDORI (lrRNA, UNIQ) | [Download](link-to-16S-classifier.rds) |
 
 ## Training your own classifier (e.g., using MIDORI reference sequence database)
