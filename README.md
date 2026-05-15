@@ -18,7 +18,7 @@ This repository provides an R script that:
 | **Birds (12S)** | MiBird-U (Ushio et al. 2018) | F: `ACACTCTTTCCCTACACGACGCTCTTCCGATCT`<br>R: `GTGACTGGAGTTCAGACGTGTGCTCTTCCGATCT` | ~170 bp | MIDORI (srRNA, UNIQ) | [Download](https://github.com/biodiversitygenomicsoulu/informatic_sequence_classifier/tree/main/trained_classifiers/classifier_mibird.rds) | 2026 |
 | **Fish (12S)** | MiFish-U (Miya et al. 2015) | F: `GTCGGTAAAACTCGTGCCAGC`<br>R: `CATAGTGGGGTATCTAATCCCAGTTTG` | ~170-210 bp | MIDORI (srRNA, UNIQ) | [Download](https://www.dropbox.com/s/fv3dpvws6zjvtib/classifier.rds?dl=1) | 2018 |
 | **Marine Invertebrates (COI)** | mlCOIintF/jgHCO2198 (Leray et al. 2013) | F: `GGWACWGGWTGAACWGTWTAYCCYCC`<br>R: `TANACYTCNGGRTGNCCRAARAAYCA` | ~313 bp | MIDORI (COI, UNIQ) | [Download](https://www.dropbox.com/s/dvnrhnfmo727774/classifier.rds?dl=1) | 2018 |
-| **16S_mammals** | Mammals (16S) | F: `CGGTTGGGGTGACCTCGG`<br>R: `GCTGTTATCCCTAGGGTAACT` | ~140-200 bp | MIDORI (lrRNA, UNIQ) | [Download](link-to-16S-classifier.rds) | TBD |
+| **16S_HICOR** | Corals (16S) | F: `CGGTTGGGGTGACCTCGG`<br>R: `GCTGTTATCCCTAGGGTAACT` | ~80-120 bp | MIDORI (lrRNA, UNIQ) | [Download](https://github.com/biodiversitygenomicsoulu/informatic_sequence_classifier/tree/main/trained_classifiers/classifier_coral16S.rds) | 2026 |
 
 ## Training your own classifier (e.g., using MIDORI reference sequence database)
 
