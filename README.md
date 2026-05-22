@@ -45,7 +45,7 @@ On the download page, you'll find multiple file options. For this pipeline, choo
 - **`srRNA`** = mitochondrial 12S ribosomal RNA (small subunit) - common for vertebrates
 - **`lrRNA`** = mitochondrial 16S ribosomal RNA (large subunit) - common for invertebrates
 
-**4. Sequence selection: `UNIQ`** ⭐ **RECOMMENDED**
+**4. Sequence selection: `UNIQ`**  **RECOMMENDED**
 - **`UNIQ`** = Contains all unique haplotypes per species (captures intraspecific variation)
 - *`LONGEST`* = Contains only the longest sequence per species (faster but less comprehensive)
 
@@ -84,24 +84,15 @@ When classifying a query sequence, `insect`:
 
 ### Comparison with Other Methods
 
-| Feature | insect (pHMMs) | apscale (BLAST/LCA) | SINTAX (k-mer) |
-|---------|---------------|---------------------|----------------|
-| **Core algorithm** | Profile HMM + Viterbi | BLAST + Lowest Common Ancestor | 8-mer matching + Bayesian probability |
-| **Positional information** | Yes - models indels and substitution patterns | No - local alignment only | No - k-mer presence/absence |
-| **Handling variable regions** | Excellent - models length variation explicitly | Good - gaps in alignment | Poor - fixed k-mers |
-| **Taxonomic resolution** | High - can distinguish closely related species | Moderate - limited by BLAST e-values | Moderate - requires sufficient k-mer diversity |
-| **Computational cost** | High - O(L×S×M) per sequence | Low to moderate | Very low |
-| **Confidence scoring** | Likelihood ratios + posterior probabilities | Bootstrap support | Bayesian posterior probabilities |
-| **Best use case** | Small to medium datasets, high accuracy needed | Large datasets, rapid screening | Real-time classification, very large datasets |
-
-### Why Choose insect?
-
-**Advantages:**
-- **Handles length variation**: Variable-length amplicons (common in metabarcoding) are naturally accommodated by HMM's insert/delete states
-- **Position-specific conservation**: Models conserved vs. variable sites across the alignment (e.g., conserved priming sites vs. variable barcode regions)
-- **Hierarchical information sharing**: Closely related taxa share model parameters, improving classification of rare or unrepresented groups
-- **No arbitrary similarity thresholds**: Uses rigorous likelihood-based statistics rather than e-value cutoffs
-- **Metadata output**: Provides query coverage, model likelihoods, and assignment confidence
+| Feature | insect (pHMMs) | BLAST/LCA Pipelines (e.g., apscale) | k-mer Classifiers (e.g., SINTAX) |
+|---|---|---|---|
+| **Core algorithm** | Profile HMM + probabilistic classification | Similarity search + Lowest Common Ancestor | k-mer similarity + bootstrap confidence |
+| **Positional information** | Yes — models position-specific substitutions and indels | Partial — local alignment without explicit probabilistic positional modeling | Limited — based on k-mer composition rather than alignment |
+| **Handling variable regions** | Excellent — explicitly accommodates indels and length variation | Good — alignment-based gap handling | Moderate — performance depends on conserved k-mer structure |
+| **Taxonomic resolution** | Potentially very high with curated references | High when close reference matches exist | Moderate to high for well-represented taxa |
+| **Computational cost** | High | Moderate | Very low |
+| **Confidence scoring** | Likelihood/posterior-based statistics | LCA consensus and similarity thresholds | Bootstrap confidence estimates |
+| **Best use case** | High-accuracy classification of variable loci | General-purpose metabarcoding pipelines | Ultra-large datasets and rapid classification |
 
 **Disadvantages:**
 - **Computational intensity**: Training can take hours to days; classification is slower than BLAST/k-mer methods
@@ -129,8 +120,6 @@ When classifying a query sequence, `insect`:
 - Real-time classification is needed
 - Reference database is incomplete or low-quality
 - Only higher-rank taxonomy (phylum/family) is required
-
-## Core Dependency: The insect Package
 
 This pipeline is built entirely upon the **`insect`** (Informatic Sequence Classification Trees) R package developed by Shaun Wilkinson. All credit goes to the original author.
 
