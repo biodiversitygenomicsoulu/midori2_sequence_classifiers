@@ -19,7 +19,7 @@ This repository provides an R script that:
 | **Fish (12S)** | MiFish-U (Miya et al. 2015) | F: `GTCGGTAAAACTCGTGCCAGC`<br>R: `CATAGTGGGGTATCTAATCCCAGTTTG` | ~170-210 bp | MIDORI2_Uniq_GB### | 2018 | [Download](https://www.dropbox.com/s/fv3dpvws6zjvtib/classifier.rds?dl=1) |
 | **Invertebrates (COI)** | mlCOIintF/jgHCO2198 (Leray et al. 2013) | F: `GGWACWGGWTGAACWGTWTAYCCYCC`<br>R: `TANACYTCNGGRTGNCCRAARAAYCA` | ~313 bp | MIDORI2_Uniq_GB### | 2018 | [Download](https://www.dropbox.com/s/dvnrhnfmo727774/classifier.rds?dl=1) |
 | **Invertebrates (COI)** | fwhF2/EPTDr2n (Leese et al. 2021) | F: `GGDACWGGWTGAACWGTWTAYCCHCC`<br>R: `CAAACAAATARDGGTATTCGDTY` | ~142 bp | MIDORI2_Uniq_GB270 | 2026 | [Download](https://github.com/biodiversitygenomicsoulu/informatic_sequence_classifier/tree/main/trained_classifiers/classifier_fwhF2_EPTDr2n.rds) |
-| **16S_HICOR** | Corals (16S) | F: `CCGGTATGAATGGTRTCMCGA`<br>R: `TMCAGTAAAGYTCCATGGGG` | ~100-120 bp | MIDORI2_Uniq_GB270 | 2026 |[Download](https://github.com/biodiversitygenomicsoulu/informatic_sequence_classifier/tree/main/trained_classifiers/classifier_coral16S.rds) | 
+| **16S_HICOR** | Corals (Nichols & Marko 2019) | F: `CCGGTATGAATGGTRTCMCGA`<br>R: `TMCAGTAAAGYTCCATGGGG` | ~100-120 bp | MIDORI2_Uniq_GB270 | 2026 |[Download](https://github.com/biodiversitygenomicsoulu/informatic_sequence_classifier/tree/main/trained_classifiers/classifier_coral16S.rds) | 
 
 ## Training your own classifier (e.g., using MIDORI reference sequence database)
 
