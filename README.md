@@ -1,11 +1,11 @@
-# Informatic Sequence Classifier
+# MIDORI2 Informatic Sequence Classifiers
 Build classification databases from curated MIDORI sequences for tree-based assignment of taxonomy
 An R pipeline for building custom DNA barcode taxonomy classifiers using the `insect` package and MIDORI reference databases. This workflow creates marker-specific classifiers for taxonomic assignment of metabarcoding sequences.
 
 ## Overview
 
 This repository provides an R script that:
-1. Processes MIDORI curated reference sequences
+1. Processes MIDORI2 curated reference sequences
 2. Performs *in silico* PCR to extract marker-specific amplicons
 3. Trains a taxonomic classifier using the `insect` package
 4. Classifies unknown sequences and outputs clean taxonomic assignments
